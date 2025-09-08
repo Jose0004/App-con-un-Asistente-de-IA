@@ -1,0 +1,170 @@
+{
+  "info": {
+    "name": "Agencia Tours",
+    "_postman_id": "11111111-2222-3333-4444-555555555555",
+    "description": "Colección para probar la API de Agencia de Tours (NestJS)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Register (editor)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\": \"Usuario Editor\", \"email\": \"editor@example.com\", \"password\": \"Editor123!\"}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/auth/register",
+          "host": [
+            "http://localhost:3000"
+          ],
+          "path": [
+            "auth",
+            "register"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Auth - Login (admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"admin@admin.com\", \"password\": \"Admin123!\"}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/auth/login",
+          "host": [
+            "http://localhost:3000"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tours - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/tours",
+          "host": [
+            "http://localhost:3000"
+          ],
+          "path": [
+            "tours"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tours - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\": \"Tour Antigua\", \"destino\": \"Antigua Guatemala\", \"descripcion\": \"Recorrido por la ciudad colonial\", \"precio\": 299.99, \"fecha_inicio\": \"2025-10-01\"}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/tours",
+          "host": [
+            "http://localhost:3000"
+          ],
+          "path": [
+            "tours"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tours - Update :id",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"precio\": 249.99}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/tours/1",
+          "host": [
+            "http://localhost:3000"
+          ],
+          "path": [
+            "tours",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tours - Delete :id (admin only)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/tours/1",
+          "host": [
+            "http://localhost:3000"
+          ],
+          "path": [
+            "tours",
+            "1"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
